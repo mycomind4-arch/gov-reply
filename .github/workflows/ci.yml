@@ -15,7 +15,9 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Build browser PDF engine\n        run: npm run build:client\n      - name: Typecheck
+      - name: Build browser PDF engine
+        run: npm run build:client
+      - name: Typecheck
         run: npm run typecheck
       - name: Unit tests
         run: npm test
