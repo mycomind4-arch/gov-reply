@@ -14,8 +14,10 @@ describe("shared UI contracts", () => {
    expect(pages).toContain('from "./components.js"');
    for(const route of ["home","expert","forms","cases","professionals","sources"]) expect(pages).toContain("function "+route+"(");
  });
- it("supports direct navigation to SPA pages", () => {
-   expect(read("wrangler.toml")).toContain('not_found_handling = "single-page-application"');
+ it("supports direct navigation to SPA pages through the Worker assets binding", () => {
+   const wrangler = read("wrangler.toml");
+   const assets = wrangler.split("[assets]")[1] ?? "";
+   expect(assets).toContain('not_found_handling = "single-page-application"');
  });
  it("never claims live filing is enabled", () => {
    expect(read("public/pages.js")).toContain("not yet available");
