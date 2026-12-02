@@ -12,7 +12,7 @@
     "build:client": "esbuild client/pdf-editor.js client/form-editor.js --bundle --format=esm --platform=browser --target=es2022 --outdir=public --entry-names=[name].bundle"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260101.0",
+    "@cloudflare/workers-types": "^5.20261129.1",
     "@types/node": "^22.0.0",
     "typescript": "^5.7.3",
     "vitest": "^3.0.0",
